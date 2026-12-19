@@ -1,0 +1,17 @@
+{
+  "name": "sara-ai-nepal-kit",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "setup": "npm --prefix sara ci && npm --prefix phone ci --ignore-scripts && npm run build",
+    "build": "node scripts/build-homepage-preview.mjs && npm --prefix sara run build && npm --prefix phone run build && node phone/scripts/nepal-demo.mjs --compile-demo",
+    "start": "npm --prefix sara run demo",
+    "test": "npm --prefix sara test && npm --prefix phone test -- --maxWorkers=2",
+    "production:console": "npm --prefix phone run build -w @hachi/web",
+    "web": "npm --prefix sara start",
+    "preview:html": "node scripts/build-homepage-preview.mjs"
+  }
+}

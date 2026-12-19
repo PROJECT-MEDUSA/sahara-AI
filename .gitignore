@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.tsbuildinfo
+sara/data/
+**/dist/
+phone/demo-build/
