@@ -11,3 +11,5 @@ dist/
 *.zip
 .vercel/
 supabase/.temp/
+
+backups/
