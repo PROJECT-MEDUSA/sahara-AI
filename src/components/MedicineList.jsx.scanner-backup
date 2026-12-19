@@ -1,0 +1,187 @@
+﻿import MedicineScanner from './MedicineScanner'
+import React, { useState, useEffect } from 'react'
+import { getMedicines, addMedicine } from '../services/medicineService'
+
+const emptyForm = {
+  name: '',
+  strength: '',
+  dose: '',
+  instructions: '',
+  time: ''
+}
+
+// Reads the time from a schedule row, whatever the column is called.
+function scheduleTime(schedule) {
+  const value =
+    schedule.time ??
+    schedule.scheduled_time ??
+    schedule.time_of_day ??
+    schedule.reminder_time ??
+    ''
+  return String(value).slice(0, 5)
+}
+
+export default function MedicineList({ patientId }) {
+  const [medicines, setMedicines] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [form, setForm] = useState(emptyForm)
+  const [showForm, setShowForm] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+
+  async function load() {
+    try {
+      const data = await getMedicines(patientId)
+      setMedicines(data)
+      setLoadFailed(false)
+      setMessage('')
+      return true
+    } catch (error) {
+      setLoadFailed(true)
+      setMessage('औषधि खोल्न मिलेन: ' + error.message)
+      return false
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    load()
+  }, [patientId])
+
+  function update(field, value) {
+    setForm(previous => ({ ...previous, [field]: value }))
+  }
+
+  async function save(event) {
+    event.preventDefault()
+    if (busy) return
+    if (!form.name.trim() || !form.strength.trim() ||
+        !form.dose.trim() || !form.time) {
+      setMessage('नाम, शक्ति, मात्रा र समय भर्नुहोस्।')
+      return
+    }
+    setBusy(true)
+    setMessage('औषधि राख्दै छ...')
+    try {
+      await addMedicine(form)
+      setForm(emptyForm)
+      setShowForm(false)
+      const loaded = await load()
+      if (loaded) setMessage('औषधि राखियो।')
+    } catch (error) {
+      setMessage('Failed: ' + error.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="medicine-list">
+          <MedicineScanner/>
+      <h2>मेरो औषधि / My Medicines</h2>
+
+      {loading && <p>खोल्दै छ...</p>}
+
+      {!loading && !loadFailed && medicines.length === 0 && (
+        <p>अहिलेसम्म कुनै औषधि छैन।</p>
+      )}
+
+      {medicines.map(medicine => {
+        const times = (medicine.medicine_schedules || [])
+          .map(scheduleTime)
+          .filter(Boolean)
+          .sort()
+        return (
+          <div className="medicine-item" key={medicine.id}>
+    {medicine.image_path?.startsWith('/medicines/') && (
+        <img
+            className="medicine-photo"
+            src={medicine.image_path}
+            alt="Illustrative demo medicine packaging"
+        />
+    )}
+    {medicine.instructions === 'Fictional demo only' && (
+        <span className="medicine-demo-label">DEMO ONLY</span>
+    )}
+            <strong>
+              {medicine.medicine_name ?? medicine.name}
+              {medicine.strength ? ` ${medicine.strength}` : ''}
+            </strong>
+            {(medicine.prescribed_dose ?? medicine.dose) && <p>मात्रा: {medicine.prescribed_dose ?? medicine.dose}</p>}
+            {medicine.instructions && (
+              <p>{medicine.instructions}</p>
+            )}
+            {times.length > 0 && (
+              <p className="medicine-times">
+                समय: {times.join(', ')}
+              </p>
+            )}
+          </div>
+        )
+      })}
+
+      {showForm ? (
+        <form onSubmit={save}>
+          <input
+            placeholder="औषधिको नाम / Name"
+            value={form.name}
+            disabled={busy}
+            onChange={e => update('name', e.target.value)}
+            required
+          />
+          <input
+            placeholder="शक्ति / Strength (e.g. 500 mg)"
+            value={form.strength}
+            disabled={busy}
+            onChange={e => update('strength', e.target.value)}
+            required
+          />
+          <input
+            placeholder="मात्रा / Dose (e.g. 1 tablet)"
+            value={form.dose}
+            disabled={busy}
+            onChange={e => update('dose', e.target.value)}
+            required
+          />
+          <input
+            placeholder="निर्देशन / Instructions (optional)"
+            value={form.instructions}
+            disabled={busy}
+            onChange={e => update('instructions', e.target.value)}
+          />
+          <label htmlFor="medicine-time">समय / Time</label>
+          <input
+            id="medicine-time"
+            type="time"
+            value={form.time}
+            disabled={busy}
+            onChange={e => update('time', e.target.value)}
+            required
+          />
+          <button type="submit" disabled={busy}>
+            {busy ? 'राख्दै छ...' : 'औषधि राख्नुहोस्'}
+          </button>
+          <button
+            type="button"
+            className="secondary"
+            disabled={busy}
+            onClick={() => setShowForm(false)}
+          >
+            रद्द गर्नुहोस् / Cancel
+          </button>
+        </form>
+      ) : (
+        <button type="button" onClick={() => setShowForm(true)}>
+          + औषधि थप्नुहोस् / Add medicine
+        </button>
+      )}
+
+      <p role="status">{message}</p>
+      <small>डाक्टरले दिएको औषधि मात्र राख्नुहोस्।</small>
+    </section>
+  )
+}
+
+

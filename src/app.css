@@ -1,0 +1,646 @@
+/* The private check-in and family screens */
+.dash {
+  max-width: 1260px;
+  overflow-wrap: anywhere;
+}
+.dash .top {
+  border-bottom: 1px solid var(--line);
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 86px);
+  padding-block: 44px 100px;
+}
+.workspace main {
+  min-width: 0;
+}
+.workspace h2 {
+  font-size: clamp(28px, 2.65vw, 44px);
+}
+.workspace h3 {
+  letter-spacing: -0.025em;
+}
+.rail {
+  display: grid;
+  gap: 7px;
+  align-self: start;
+  position: sticky;
+  top: 36px;
+}
+.rail button {
+  justify-content: flex-start;
+  min-height: 54px;
+  border-radius: 14px;
+  padding: 12px 20px;
+  gap: 16px;
+  font-weight: 600;
+}
+.rail button:hover {
+  background: #f4f4f4;
+}
+.rail button b {
+  margin-left: auto;
+}
+.identity {
+  margin: 0 0 21px 14px;
+}
+.identity strong,
+.identity small {
+  display: block;
+}
+.identity select {
+  max-width: 220px;
+}
+.card,
+.record,
+.banner,
+.dosebox {
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2vw, 29px);
+  border-radius: 23px;
+  background: white;
+  min-width: 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 16px;
+}
+.stack > * {
+  min-width: 0;
+}
+.card p,
+.record p {
+  margin: 7px 0 14px;
+}
+.banner,
+.extract {
+  padding: 14px 18px;
+  border: 2px solid black;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+.welcome {
+  background:
+    linear-gradient(90deg, #fff 42%, #fff0 73%),
+    url(/valley.webp) no-repeat right 48%/53% auto;
+  min-height: 228px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.welcome h3 {
+  font-size: clamp(24px, 2.4vw, 40px);
+  margin: 14px 0 23px;
+}
+.welcome .tag {
+  margin: 0;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+.stats > div {
+  text-align: center;
+}
+.stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.stats b {
+  display: block;
+  font-size: clamp(21px, 2.1vw, 32px);
+}
+.empty {
+  padding: 35px 14px;
+  text-align: center;
+  border: 1px dashed #bbb;
+  border-radius: 20px;
+}
+.foot {
+  margin-top: 40px;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.87rem;
+}
+.foot a {
+  text-decoration: underline;
+}
+.code {
+  font-family: monospace;
+  letter-spacing: 0.09em !important;
+}
+.compose,
+.voiceInput,
+.time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.compose input,
+.voiceInput input {
+  flex: 1;
+  min-width: 0;
+}
+.compose {
+  padding: 4px 6px;
+  border-radius: 40px;
+  border: 1px solid #bbb;
+  gap: 1px;
+}
+.compose input:not([type='checkbox']) {
+  border: 0;
+  min-height: 44px;
+  border-radius: 24px;
+  padding-left: 14px;
+}
+.compose:focus-within {
+  border-color: black;
+  box-shadow: 0 0 0 1px #111;
+}
+.compose input:focus {
+  outline: 0;
+}
+.preview {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+}
+.photo,
+.symbol {
+  width: 68px;
+  height: 68px;
+  border-radius: 15px;
+  object-fit: contain;
+  border: 1px solid #eee;
+  display: grid;
+  place-items: center;
+}
+.extract {
+  white-space: pre-line;
+  border: 1px solid #ccc;
+  overflow-wrap: anywhere;
+}
+.time {
+  max-width: 180px;
+}
+input[hidden] {
+  display: none !important;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 4px;
+  align-items: center;
+}
+.cal button {
+  gap: 1px;
+  padding: 10px 2px;
+  border-radius: 20px;
+  font-size: 1rem;
+  min-height: 43px;
+}
+.cal button:hover {
+  background: #eee;
+}
+.cal sup {
+  font-size: 0.78em;
+  top: -0.45em;
+  position: relative;
+  font-weight: 800;
+}
+.onlyPrint {
+  display: none;
+}
+.fact {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  padding: 9px 0;
+  border-top: 1px solid #eee;
+}
+.history .split {
+  margin-bottom: 14px;
+}
+details summary {
+  cursor: pointer;
+  font-weight: 610;
+  padding: 9px 0;
+}
+.log {
+  max-height: 210px;
+  overflow: auto;
+  text-align: left;
+  padding-right: 8px;
+  overflow-wrap: anywhere;
+}
+.log > div {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.93rem;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+.log b {
+  font-size: 0.78rem;
+}
+.erase {
+  margin-top: 9px;
+  font-size: 0.84rem;
+}
+/* Calls */
+.call {
+  width: min(95vw, 482px);
+  text-align: center;
+}
+.call .inner {
+  padding: 29px 31px 31px;
+  overflow-wrap: anywhere;
+}
+.call h2 {
+  font-size: 1.75rem;
+  margin: 12px 0;
+}
+.call .round,
+.controls i {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.call .round {
+  height: 108px;
+  width: 108px;
+  position: relative;
+  margin: 40px auto 33px;
+  border: 1px solid var(--line);
+}
+.round img {
+  width: 40px;
+}
+.ringing img {
+  animation: ringing 2.85s infinite;
+}
+.ringing:after,
+.ringing:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #999;
+  border-radius: 50%;
+  animation: echo 2.85s infinite ease-out;
+}
+.ringing:after {
+  animation-delay: 0.65s;
+}
+@keyframes echo {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.96);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(1.86);
+  }
+}
+@keyframes ringing {
+  0%,
+  12%,
+  24%,
+  36% {
+    transform: rotate(-7deg);
+  }
+  6%,
+  18%,
+  30% {
+    transform: rotate(8deg);
+  }
+  42%,
+  100% {
+    transform: none;
+  }
+}
+.prefs {
+  margin: 26px auto 20px;
+  gap: 10px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+}
+.prefs .check {
+  justify-content: center;
+}
+.prefs small {
+  font-size: 0.81rem;
+}
+.controls,
+.endrow,
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  align-items: start;
+  margin: 24px 0 6px;
+}
+.controls button {
+  display: grid;
+  justify-items: center;
+  font-size: 0.94rem;
+  gap: 11px;
+  font-weight: 560;
+}
+.controls i {
+  width: 69px;
+  height: 69px;
+  border: 1px solid #111;
+  transition: 0.4s var(--ease);
+}
+.controls i svg {
+  width: 28px;
+  height: 28px;
+}
+.accept i {
+  background: black;
+  color: white;
+}
+.controls button:hover i {
+  transform: scale(1.08);
+}
+.endrow {
+  font-size: 0.85rem;
+  gap: 20px;
+}
+.studio {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 8px;
+  padding: 28px 0;
+}
+.studio .wave {
+  height: 62px;
+  margin-bottom: 12px;
+}
+.studio video {
+  display: none;
+  width: 39%;
+  height: 133px;
+  object-fit: cover;
+  border-radius: 19px;
+  transform: scaleX(-1);
+  filter: grayscale(1);
+}
+.studio video.show {
+  display: block;
+}
+.replay {
+  vertical-align: middle;
+}
+.call h3 {
+  font-size: 1.33rem;
+  line-height: 1.52;
+}
+.chips {
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.chips .soft {
+  font-size: 0.97rem;
+  padding: 10px 20px;
+}
+.controls.small {
+  gap: 8px;
+  margin-top: 24px;
+}
+.controls.small button {
+  flex: 1;
+  font-size: 0.85rem;
+}
+.controls.small i {
+  width: 53px;
+  height: 53px;
+}
+.controls.small i svg {
+  width: 22px;
+  height: 22px;
+}
+.dosebox {
+  padding: 14px;
+  margin: 10px 0;
+}
+.dosebox .row {
+  justify-content: center;
+  gap: 6px;
+}
+.dosebox .soft {
+  padding: 8px 11px;
+}
+.review {
+  text-align: left;
+  font-size: 0.94rem;
+}
+.review h2 {
+  margin: 0 !important;
+}
+.review label input {
+  margin-top: 4px;
+}
+.error {
+  border: 1px dashed;
+  border-radius: 12px;
+  padding: 8px;
+}
+@media (max-width: 930px) {
+  .workspace {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .welcome .row {
+    flex-direction: column;
+    align-items: start;
+  }
+  .welcome {
+    background-size:
+      auto,
+      60% auto;
+  }
+  .rail button {
+    padding: 11px;
+    gap: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .dash {
+    width: 91%;
+  }
+  .workspace {
+    display: block;
+    padding: 25px 0 110px;
+  }
+  .rail {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    background: white;
+    border-top: 1px solid #ddd;
+    padding: 7px 2px max(7px, env(safe-area-inset-bottom));
+    border-radius: 17px 17px 0 0;
+  }
+  .rail button {
+    font-size: 12px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 0;
+    min-height: 56px;
+    border-radius: 11px;
+  }
+  .rail button b {
+    position: absolute;
+    top: 6px;
+    right: 22%;
+  }
+  .rail .identity {
+    display: none;
+  }
+  .dash .top .soft {
+    font-size: 14px;
+    min-height: 38px;
+    padding: 7px 11px;
+    gap: 6px;
+  }
+  .dash .top .row {
+    gap: 9px;
+  }
+  .dash .top .soft svg {
+    width: 15px;
+  }
+  .welcome h3 {
+    font-size: 25px;
+    margin-bottom: 16px;
+  }
+  .welcome {
+    min-height: 215px;
+    background-size:
+      auto,
+      64% auto;
+    background-position:
+      0,
+      right bottom;
+  }
+  .welcome .pill {
+    min-height: 47px;
+    padding-inline: 16px;
+    font-size: 0.95rem;
+  }
+  .stats small {
+    font-size: 0.77rem;
+    display: block;
+  }
+  .dose-actions {
+    gap: 6px;
+  }
+  .dose-actions .soft {
+    font-size: 14px;
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .cal {
+    gap: 0;
+  }
+  .cal small {
+    font-size: 12px;
+  }
+  .field {
+    font-size: 0.9rem;
+  }
+  .inner h2 {
+    font-size: 1.55rem;
+    padding-right: 30px;
+  }
+  .call .inner {
+    padding: 26px 18px;
+  }
+  .call h2 {
+    padding-right: 0;
+  }
+  .call .round {
+    margin: 31px auto 26px;
+    width: 86px;
+    height: 86px;
+  }
+  .call .round img {
+    width: 31px;
+  }
+  .call h3 {
+    font-size: 1.22rem;
+  }
+  .chips .soft {
+    font-size: 0.93rem;
+    padding-inline: 14px;
+  }
+  .card,
+  .record {
+    padding: 16px;
+  }
+  .pair {
+    gap: 9px;
+  }
+  input:not([type='checkbox']) {
+    padding-inline: 10px;
+    font-size: 16px;
+  }
+}
+@media print {
+  .top,
+  .rail,
+  .foot,
+  .noPrint,
+  .history details,
+  .erase,
+  button:not(.cal button) {
+    display: none !important;
+  }
+  .onlyPrint {
+    display: block;
+  }
+  .workspace {
+    display: block;
+    padding: 0;
+  }
+  .report h2:after {
+    content: ' · सारा AI';
+  }
+  .card,
+  .cal {
+    break-inside: avoid;
+  }
+  .fade {
+    animation: none;
+  }
+  .cal button.selected {
+    color: #000 !important;
+    background: white !important;
+    border: 1px solid;
+  }
+}
+
+@media (max-width: 760px) {
+  .toast {
+    bottom: 90px;
+  }
+  .call {
+    max-height: 94dvh;
+  }
+  .call .inner {
+    min-height: auto;
+  }
+}

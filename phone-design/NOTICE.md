@@ -1,0 +1,115 @@
+# Sara Nepal adaptation notice
+
+This folder contains an adaptation of Hachi, Copyright its contributors, under the Apache License 2.0. The unmodified license is in LICENSE.
+
+Upstream source https://github.com/japan-gse-builders/hachi at revision 25ef61ce810e238cad096688a45629eee1996ee1. Original project documentation is retained as UPSTREAM.md for attribution and technical context. The original text describes the Japan project and its test results, not this build. Use the setup notes at the kit root.
+
+Changes include the Sara cane identity and grayscale styles, synthetic Nepal demonstration, language and time zone handling, Nepali call prompts and matching, emergency and telephone settings, word segmentation, package OCR and review gates, companion preview adapter, Nepal fixtures and tests. The original dog branding asset is excluded from this distribution. Font licenses accompany the fonts.
+
+Modified upstream paths are listed below. New files are also listed.
+
+- .env.example
+- .gitignore
+- apps/web/index.html
+- apps/web/public/branding/apple-touch-icon.png
+- apps/web/public/branding/favicon.png
+- apps/web/public/branding/icon-192.png
+- apps/web/public/branding/icon-512.png
+- apps/web/public/cane.svg
+- apps/web/public/fonts/dm-sans-OFL.txt
+- apps/web/public/fonts/dm-sans-normal.woff2
+- apps/web/public/fonts/sans-OFL.txt
+- apps/web/public/fonts/sans.woff2
+- apps/web/public/fonts/serif-OFL.txt
+- apps/web/public/fonts/serif.woff2
+- apps/web/public/manifest.webmanifest
+- apps/web/public/sample.png
+- apps/web/public/sw.js
+- apps/web/src/App.tsx
+- apps/web/src/account.tsx
+- apps/web/src/callNow.ts
+- apps/web/src/colour.ts
+- apps/web/src/components/AlertsCard.tsx
+- apps/web/src/components/CallConsentField.tsx
+- apps/web/src/components/CallNowButton.tsx
+- apps/web/src/components/CaseCalls.tsx
+- apps/web/src/components/CaseRecords.tsx
+- apps/web/src/components/ContactRequests.tsx
+- apps/web/src/components/FamilyDashboardView.tsx
+- apps/web/src/components/FollowUpCard.tsx
+- apps/web/src/components/Medicine.tsx
+- apps/web/src/components/QueueLanes.tsx
+- apps/web/src/components/ResidentConsentCard.tsx
+- apps/web/src/components/ResidentFields.tsx
+- apps/web/src/components/ScreeningCard.tsx
+- apps/web/src/components/SpeechCompareCard.tsx
+- apps/web/src/components/SpeechTrendCard.tsx
+- apps/web/src/followUp.ts
+- apps/web/src/format.ts
+- apps/web/src/glance.ts
+- apps/web/src/i18n.tsx
+- apps/web/src/invitations.ts
+- apps/web/src/orgs.ts
+- apps/web/src/pages/AccountPage.tsx
+- apps/web/src/pages/CasePage.tsx
+- apps/web/src/pages/FamilyDashboardPage.tsx
+- apps/web/src/pages/FamilyFinishPage.tsx
+- apps/web/src/pages/LoginPage.tsx
+- apps/web/src/pages/OrganizationPage.tsx
+- apps/web/src/pages/PrivacyPage.tsx
+- apps/web/src/pages/ResidentDetailPage.tsx
+- apps/web/src/pages/ResidentEditPage.tsx
+- apps/web/src/pages/ResidentPage.tsx
+- apps/web/src/pages/WelcomePage.tsx
+- apps/web/src/privacy.ts
+- apps/web/src/schedule.ts
+- apps/web/src/signals.ts
+- apps/web/src/speech.ts
+- apps/web/src/styles.css
+- apps/web/src/title.ts
+- apps/web/src/types.ts
+- apps/web/test/callNow.test.ts
+- apps/web/test/format.test.ts
+- apps/web/test/glance.test.ts
+- apps/web/test/invitationFinish.test.ts
+- apps/web/test/orgs.test.ts
+- apps/web/test/queue.test.ts
+- apps/web/test/signals.test.ts
+- apps/web/test/title.test.ts
+- firebase.json
+- infra/deploy-notifier.sh
+- infra/migrate-organizations.mjs
+- infra/seed-test-resident.mjs
+- package-lock.json
+- packages/core/src/contactRequest.ts
+- packages/core/src/ending.ts
+- packages/core/src/notifications.ts
+- packages/core/src/privacy.ts
+- packages/core/src/r1.ts
+- packages/core/src/r3.ts
+- packages/core/src/screening.ts
+- packages/core/test/contactRequest.test.ts
+- packages/core/test/notifications.test.ts
+- packages/core/test/sara-nepal.test.ts
+- packages/store/src/model.ts
+- scripts/nepal-demo.mjs
+- services/analyzer/src/model.ts
+- services/analyzer/src/voice.ts
+- services/analyzer/test/analysis.test.ts
+- services/analyzer/test/worker.test.ts
+- services/api/package.json
+- services/api/src/app.ts
+- services/api/src/demo.ts
+- services/api/src/label.ts
+- services/api/src/schemas.ts
+- services/api/test/accounts.test.ts
+- services/api/test/units.test.ts
+- services/notifier/src/config.ts
+- services/notifier/test/config.test.ts
+- services/telephony/src/bridge.ts
+- services/telephony/test/bridge.test.ts
+- services/voice-gateway/src/prompt.ts
+- services/voice-gateway/src/session.ts
+- services/voice-gateway/test/prompt.test.ts
+- services/voice-gateway/test/sara-nepal.test.ts
+- services/voice-gateway/test/session.test.ts

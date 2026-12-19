@@ -1,0 +1,62 @@
+.landing-frame{display:block;width:100%;height:100dvh;min-height:100vh;border:0;background:white}
+.sahara-auth{--auth-bg:#111214;--auth-text:#f4f4f5;--auth-muted:#b6b7bb;--auth-line:#424348;min-height:100dvh;background:var(--auth-bg);color:var(--auth-text);display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,.9fr);font-family:DM,Nepal,sans-serif;line-height:1.5;color-scheme:dark}
+.sahara-auth *{box-sizing:border-box}
+.auth-art{position:relative;isolation:isolate;min-height:100%;overflow:hidden;background:#0c0d10;display:flex;align-items:flex-end}
+.auth-night{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10111344 10%,#10111304 35%,#101113a0 62%,#101113 91%),url('/valley.webp') center 38%/cover no-repeat;filter:grayscale(1);animation:night-enter 1.2s ease-out both}
+@keyframes night-enter{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+.auth-art-copy{max-width:560px;padding:clamp(40px,6vw,104px)}
+.auth-brand,.auth-mobile-brand{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:650;letter-spacing:-.04em}
+.auth-brand img,.auth-mobile-brand img{width:27px;height:39px;filter:invert(1);object-fit:contain}
+.auth-art-copy h1{margin:25px 0 12px;font-size:clamp(2.75rem,5vw,5rem);font-weight:640;line-height:1.08;letter-spacing:-.055em}
+.auth-art-copy p{color:#d0d1d4;font-size:1rem}
+.auth-panel{display:flex;flex-direction:column;min-width:0;padding:24px clamp(26px,5vw,84px) 22px;gap:24px}
+.auth-navigation{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.auth-navigation button{font-size:.87rem;min-height:42px;color:inherit;padding:7px 12px;border-radius:100px}
+.auth-navigation button:hover{background:#ffffff14}
+.auth-navigation .language{border:1px solid var(--auth-line)}
+.auth-content{width:min(100%,420px);margin:auto;animation:auth-enter .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes auth-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.auth-mobile-brand{display:none}
+.auth-content h2{font-size:clamp(1.8rem,3vw,2.7rem);font-weight:650;letter-spacing:-.045em;line-height:1.15;margin:0 0 6px}
+.auth-muted{font-size:.9rem;color:var(--auth-muted)}
+.demo-choice{padding:0;margin:24px 0 0}
+.demo-choice h3{font-size:.85rem;font-weight:550;color:var(--auth-muted);margin:0 0 10px}
+.demo-options{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.demo-options button{min-height:78px;justify-content:center;flex-direction:column;gap:6px;border-radius:16px;border:1px solid #393a3f;background:#f7f7f7;color:#17171a;font-size:.82rem;font-weight:650;padding:9px 5px;transition:transform .2s ease,background .2s}
+.demo-options button:hover{transform:translateY(-2px);background:#e1e1e3}
+.demo-options button:active{transform:translateY(0)}
+.demo-arrow{display:none}
+.auth-credentials{font-size:.77rem;color:var(--auth-muted);margin:10px 0}
+.auth-credentials summary{cursor:pointer;min-height:26px}
+.auth-credentials div{overflow-wrap:anywhere}
+.auth-separator{display:flex;align-items:center;gap:12px;color:var(--auth-muted);font-size:.78rem;margin:15px 0}
+.auth-separator:before,.auth-separator:after{content:"";height:1px;background:var(--auth-line);flex:1}
+.auth-form{display:grid;gap:14px;margin-top:4px}
+.auth-content:has(.auth-roles) .auth-form{margin-top:24px}
+.auth-form label,.auth-password>label{display:grid;gap:6px;font-size:.86rem;font-weight:530}
+.sahara-auth .auth-form input:not([type=checkbox]){color:var(--auth-text);background:#1b1c20;border:1px solid var(--auth-line);border-radius:12px;min-height:49px;padding:11px 13px;font-size:.94rem;width:100%}
+.sahara-auth input::placeholder{color:#82848b}
+.auth-password>div{position:relative;margin-top:6px}
+.sahara-auth .auth-password input{padding-right:50px}
+.auth-password button{position:absolute;right:6px;top:3px;bottom:3px;width:41px;color:var(--auth-muted);border-radius:10px}
+.auth-submit{width:100%;min-height:52px;border-radius:100px;background:#eee;color:#141414;font-weight:650;transition:background .2s,transform .2s;margin-top:2px}
+.auth-submit:hover{background:#fff;transform:translateY(-1px)}
+.auth-switch{width:100%;min-height:44px;font-size:.89rem;color:var(--auth-text);margin-top:10px}
+.auth-switch:hover{text-decoration:underline;text-underline-offset:4px}
+.auth-note{text-align:center;font-size:.75rem;margin-top:4px}
+.auth-access{border:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;color:var(--auth-muted)}
+.auth-access button{font-size:.76rem;border:1px solid var(--auth-line);border-radius:100px;padding:7px 10px;min-height:36px}
+.auth-access button[aria-pressed=true],.auth-roles button[aria-pressed=true]{background:#eee;color:#101010}
+.auth-roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-roles button{min-height:48px;border:1px solid var(--auth-line);border-radius:12px;padding:8px;text-align:center;font-size:.86rem}
+.auth-form .auth-consent{display:flex;align-items:center;gap:8px}
+.auth-form input[type=checkbox]{width:18px;height:18px;accent-color:white}
+.sahara-auth :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sahara-auth.auth-contrast{--auth-bg:#000;--auth-text:#fff;--auth-muted:#fff;--auth-line:#fff}
+.auth-contrast .auth-night{opacity:.55}
+.auth-vision .auth-access button[aria-pressed=true],.auth-vision .auth-roles button[aria-pressed=true]{outline:2px solid white;outline-offset:3px}
+.auth-large .auth-content{font-size:1.2rem}
+.auth-large .auth-muted,.auth-large .demo-choice h3,.auth-large .auth-form label,.auth-large .demo-options button,.auth-large .auth-credentials,.auth-large .auth-form input:not([type=checkbox]){font-size:1rem}
+@media(max-width:840px){.sahara-auth{display:flex;flex-direction:column}.auth-art{min-height:clamp(120px,28vw,235px);max-height:235px}.auth-night{background-position:center,center 49%;background-image:linear-gradient(180deg,#10111325,#111214 100%),url('/valley.webp')}.auth-art-copy{display:none}.auth-panel{padding:0 24px 20px;gap:18px;margin-top:-54px;position:relative}.auth-navigation{height:46px}.auth-content{margin:0 auto}.auth-mobile-brand{display:flex;margin-bottom:20px}.auth-mobile-brand img{width:23px;height:31px}.auth-content h2{font-size:2rem}.demo-choice{margin-top:20px}.auth-access{margin-top:6px}.auth-navigation button{background:#111214aa}}
+@media(max-width:380px){.auth-panel{padding-inline:17px}.demo-options button{font-size:.78rem}.auth-content h2{font-size:1.85rem}}
+@media(prefers-reduced-motion:reduce){.sahara-auth *, .sahara-auth *:before{animation:none!important;transition:none!important}}
