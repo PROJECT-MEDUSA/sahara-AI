@@ -13,3 +13,26 @@ dist/
 supabase/.temp/
 
 backups/
+.vercel
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build
+node_modules/
+dist/
+.vercel/
+supabase/.temp/
+
+# Local backups
+*.bak
+*-backup
+*-backup*/
+src-backup*/
+src-core-backup/
+*.zip
+Sahara-Core-Code.txt
+Sahara-Latest-Call-Code.txt
+

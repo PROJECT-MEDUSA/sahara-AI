@@ -1,4 +1,5 @@
-﻿import React, { useState, useEffect } from 'react'
+import { supabase } from '../services/supabase'
+import React, { useState, useEffect } from 'react'
 import { Camera, Pencil, Pill, Plus } from 'lucide-react'
 import MedicineScanner from './MedicineScanner'
 
@@ -328,6 +329,14 @@ export default function MedicineList({
 
             <p>{medicine.instructions}</p>
 
+            <button type="button" disabled={busy} onClick={async()=>{
+              setBusy(true)
+              try {
+                const {error}=await supabase.rpc('queue_demo_medicine_call',{p_patient_id:patientId,p_medicine_id:medicine.id})
+                if(error) throw error
+                setMessage('Demo call scheduled in one minute. Keep patient dashboard open.')
+              }catch(e){setMessage(e.message)}finally{setBusy(false)}
+            }}>Test medicine call in 1 minute</button>
             <small>
               {medicine.verified
                 ? 'Verified'

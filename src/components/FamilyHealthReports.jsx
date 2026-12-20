@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from 'react'
+﻿import FamilyCallHistory from './FamilyCallHistory'
+import React, { useEffect, useState } from 'react'
 import {
   HeartPulse,
   Pill,
@@ -71,7 +72,7 @@ export default function FamilyHealthReports() {
   }, [])
 
   return (
-    <section className="stack">
+    <section className="stack"><FamilyCallHistory />
 
       <div className="row">
         <HeartPulse size={30}/>
@@ -79,7 +80,7 @@ export default function FamilyHealthReports() {
       </div>
 
       <p>
-        Patient-confirmed health updates from Sahara AI calls.
+        Health updates from Sahara AI calls, shared with patient permission.
       </p>
 
       <small>
@@ -95,8 +96,8 @@ export default function FamilyHealthReports() {
           <HeartPulse size={40}/>
           <h3>No shared health reports yet</h3>
           <p>
-            Reports will appear after your parent
-            confirms and shares a health update.
+            Reports will appear after Sahara AI processes a call
+            and automatic sharing is enabled.
           </p>
         </div>
       )}
@@ -174,7 +175,7 @@ export default function FamilyHealthReports() {
           )}
 
           <small>
-            Patient-reported information.
+            {report.confirmed ? 'Patient-confirmed information.' : 'Automatic AI summary. Not independently verified.'}
             Not a medical diagnosis.
           </small>
 
@@ -185,3 +186,5 @@ export default function FamilyHealthReports() {
     </section>
   )
 }
+
+

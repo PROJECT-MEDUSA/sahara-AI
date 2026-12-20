@@ -34,3 +34,31 @@ export async function getFamilyReports() {
 
   return data || []
 }
+
+export async function getAutoReportPermission() {
+  const { data, error } = await supabase.rpc(
+    'get_auto_report_permission'
+  )
+
+  if (error) throw error
+
+  return data === true
+}
+
+export async function saveAutoHealthReport(report, requestId) {
+  if (!report || !requestId) {
+    throw new Error('Report information missing')
+  }
+
+  const { data, error } = await supabase.rpc(
+    'save_auto_health_report',
+    {
+      p_report: report,
+      p_request_id: requestId
+    }
+  )
+
+  if (error) throw error
+
+  return data
+}

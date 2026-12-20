@@ -16,7 +16,7 @@ export async function loadDemoPatient() {
 export async function dueCall(patientId, now = Date.now()) {
   const recent = new Date(now - 14 * 60_000).toISOString()
   const rows = requireData(await supabase.from('call_sessions')
-    .select('id,purpose,scheduled_at,status')
+    .select('id,purpose,scheduled_at,status,job_id')
     .eq('patient_id', patientId)
     .eq('purpose','demo_checkin')
     .in('status',['scheduled','ringing'])
@@ -33,7 +33,7 @@ export async function respondToCall(id, answer) {
 }
 export async function recentCalls(patientId) {
   return requireData(await supabase.from('call_sessions')
-    .select('id,purpose,scheduled_at,status')
+    .select('id,purpose,scheduled_at,status,job_id')
     .eq('patient_id',patientId).eq('purpose','demo_checkin')
     .order('scheduled_at',{ascending:false}).limit(30)) || []
 }

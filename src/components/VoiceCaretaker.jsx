@@ -1,13 +1,18 @@
-﻿import { createUUID } from '../services/uuid.js'
+import { supabase } from '../services/supabase'
+import { unlockRingtone, playConnectedSound, playEndedSound } from '../services/ringtone'
+import CallMedicinePanel from './CallMedicinePanel.jsx'
+import { createUUID } from '../services/uuid.js'
 import React, { useState, useRef, useEffect } from 'react'
 import { startLiveVoice, stopLiveVoice } from '../services/geminiLive.js'
 import { Wave } from '../ui.jsx'
 import { Phone, PhoneOff } from 'lucide-react'
 import { saveHealthMemory } from '../services/healthMemory.js'
-import { extractHealthMemory } from '../services/extractHealthMemory.js'
+import { analyzeHealthCall } from '../services/extractHealthMemory.js'
+import { getAutoReportPermission, saveAutoHealthReport } from '../services/familyReportService.js'
 
-export default function VoiceCaretaker({ startRequest }) {
+export default function VoiceCaretaker({ startRequest, patientId, callId, reminder, due }) {
 
+  const patientSpoke=useRef(false)
   const [status, setStatus] = useState('Ready')
   const [active, setActive] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -18,6 +23,7 @@ export default function VoiceCaretaker({ startRequest }) {
 
   const connection = useRef(null)
   const transcript = useRef('')
+  const reportRequestId = useRef(null)
   const starting = useRef(false)
   const mounted = useRef(true)
   const lastRequest = useRef(null)
@@ -37,11 +43,12 @@ export default function VoiceCaretaker({ startRequest }) {
 
   function receiveTranscript(role, text) {
 
-    if (!mounted.current || role !== 'patient') return
+    if (!mounted.current) return
+    if(role === 'patient' && text?.trim()) patientSpoke.current=true
 
     if (text && transcript.current.length < 12000) {
       transcript.current =
-        (transcript.current + ' ' + text).slice(0, 12000)
+        (transcript.current + '\n' + role + ': ' + text).slice(0, 12000)
     }
   }
 
@@ -51,7 +58,7 @@ export default function VoiceCaretaker({ startRequest }) {
 
     const patientText = transcript.current.trim()
 
-    if (!patientText) {
+    if (!patientText || !patientSpoke.current) {
       setMessage('कुनै नयाँ जानकारी छैन।')
       return
     }
@@ -62,8 +69,32 @@ export default function VoiceCaretaker({ startRequest }) {
 
     try {
 
-      const results =
-        await extractHealthMemory(patientText)
+      const analysis = await analyzeHealthCall(patientText)
+      const results = reminder ? [] : (analysis.observations || [])
+
+      let reportMessage = ''
+      try {
+
+      const permission = await getAutoReportPermission()
+
+      if (permission) {
+
+        if (!analysis.family_report) {
+          throw new Error('Family report missing from AI response')
+        }
+
+        if (!reportRequestId.current) {
+          reportRequestId.current = createUUID()
+        }
+
+        await saveAutoHealthReport(
+          analysis.family_report,
+          reportRequestId.current
+        )
+
+        reportMessage = 'Family health report shared automatically.'
+      }
+      } catch(e) { reportMessage = 'Report not shared: ' + e.message }
 
       if (!mounted.current) return
 
@@ -76,18 +107,18 @@ export default function VoiceCaretaker({ startRequest }) {
         }))
       )
 
-      transcript.current = ''
+      if (!reportMessage.startsWith('Report not shared')) transcript.current = ''
 
       setMessage(
-        results.length
+        reportMessage || (results.length
           ? 'महत्त्वपूर्ण जानकारी जाँच गर्नुहोस्।'
-          : 'कुनै नयाँ स्वास्थ्य जानकारी छैन।'
+          : 'कुनै नयाँ स्वास्थ्य जानकारी छैन।')
       )
 
     } catch (error) {
 
       if (mounted.current) {
-        setMessage('जानकारी हेर्न मिलेन। फेरि प्रयास गर्नुहोस्।')
+        setMessage(error.message || 'Report processing failed. Please retry.')
       }
 
     } finally {
@@ -110,15 +141,19 @@ export default function VoiceCaretaker({ startRequest }) {
     ) return
 
     starting.current = true
+    patientSpoke.current=false
+    unlockRingtone().catch(()=>{})
     setBusy(true)
     setMessage('')
     setObservations([])
     transcript.current = ''
 
+    reportRequestId.current = createUUID()
     let endedDuringSetup = false
 
     try {
 
+      const target=reminder||null
       const voice = await startLiveVoice(
 
         newStatus => {
@@ -138,7 +173,7 @@ export default function VoiceCaretaker({ startRequest }) {
           }
         },
 
-        receiveTranscript
+        receiveTranscript, target, callId
       )
 
       if (!mounted.current || endedDuringSetup) {
@@ -147,6 +182,7 @@ export default function VoiceCaretaker({ startRequest }) {
       }
 
       connection.current = voice
+      playConnectedSound()
       setActive(true)
 
     } catch (error) {
@@ -179,6 +215,7 @@ export default function VoiceCaretaker({ startRequest }) {
   }, [startRequest])
 
   function end() {
+    playEndedSound()
 
     connection.current?.stop()
     connection.current = null
@@ -279,7 +316,7 @@ export default function VoiceCaretaker({ startRequest }) {
 
       <p>तपाईंको स्वास्थ्य साथी</p>
 
-      <p role="status">{status}</p>
+      <p role="status">{status}</p>{reminder && patientId && <CallMedicinePanel patientId={patientId} medicineId={reminder.medicine_id} due={due}/>}
 
       {active ? (
 
@@ -426,4 +463,3 @@ export default function VoiceCaretaker({ startRequest }) {
     </section>
   )
 }
-
